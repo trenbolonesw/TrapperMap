@@ -1,0 +1,12 @@
+{
+  "name": "@trappermap/types",
+  "version": "1.0.0",
+  "private": "true",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.ts"
+  }
+}

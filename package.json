@@ -1,5 +1,12 @@
 {
   "dependencies": {
     "dotenv": "^18.0.9"
-  }
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  },
+  "private": "true",
+  "workspaces":[
+    "apps/*"
+  ]
 }
