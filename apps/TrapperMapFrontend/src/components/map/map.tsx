@@ -27,17 +27,24 @@ import { LayerProps } from '@vis.gl/react-maplibre'
 
 
 import { MAP_STYLE } from '@/utils/mapstyles';
-import { videoStyle } from '@/utils/mapstyles';
+import { TrapMarkerPropsType } from '@trappermap/types'
 
 if (typeof window !== 'undefined') {
   setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 }
 
 
+type mapProps = {
+  data:TrapMarkerPropsType[]
+}
 
 
+export function Mapping({data}:mapProps){
 
-export function Mapping(){
+
+useEffect(() => {
+console.log('MAPPING DATA:', data);
+},[data])
 
 const pointLayer: LayerProps = {
   id: 'point',
@@ -47,6 +54,7 @@ const pointLayer: LayerProps = {
     'circle-color': '#007cbf'
   }
 };
+
 
 
 
@@ -211,12 +219,16 @@ type coords = {
 useEffect(() => {
   if (!coords) return;
 
-  setViewState({
-    longitude: coords.lon,
-    latitude: coords.lat,
-    zoom: 12
+   setViewState(current => {
+    if (current !== null) return current;
+
+    return {
+      longitude: coords.lon,
+      latitude: coords.lat,
+      zoom: 12
+    };
   });
-}, [coords]);
+}, [coords,setViewState]);
 
 const GEOFENCE = turf.circle([-97.588889,49.35472], 5000, {units: 'kilometers'});
 
@@ -247,7 +259,6 @@ const geojson: FeatureCollection = {
 
 
 
-
 return (
     <>
     <View style={mapStyles.view}>
@@ -255,11 +266,7 @@ return (
  <MapProvider>
  { coords ? 
    <Map
-   initialViewState={
-    {
-     
-    }
-   }
+  
     style={mapStyles.map}
     mapStyle={MAP_STYLE}
     
@@ -285,12 +292,16 @@ return (
 
     />
     <TerrainControl source='terrainSource'/>
-   
+   {data && 
+    data.map((trap) => (
+      <Marker latitude={trap.latitude} longitude={trap.longitude}><MaterialCommunityIcons style={mapStyles.marker} name='paw'/></Marker>
+    ))
+   }
   <Marker
   latitude={49.354722}
   longitude={-97.588889}
   >
- <MaterialCommunityIcons style={mapStyles.marker} name='square'/>
+ <MaterialCommunityIcons style={mapStyles.marker} name='paw'/>
   </Marker>
     <ScaleControl />
   </Map>

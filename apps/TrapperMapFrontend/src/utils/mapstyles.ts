@@ -24,11 +24,11 @@ export const MAP_STYLE: StyleSpecification = {
       attribution: '&copy; OpenStreetMap Contributors',
       maxzoom: 19
     },
-    terrainSource: {
-      type: 'raster-dem',
-      url: 'https://demotiles.maplibre.org/terrain-tiles/tiles.json',
-      tileSize: 256
-    },
+    // terrainSource: {
+    //   type: 'raster-dem',
+    //   url: 'https://demotiles.maplibre.org/terrain-tiles/tiles.json',
+    //   tileSize: 256
+    // },
      hillshadeSource: {
                 type: 'raster-dem',
                 url: 'https://tiles.mapterhorn.com/tilejson.json'
@@ -51,10 +51,10 @@ export const MAP_STYLE: StyleSpecification = {
 
             
   ],
-  terrain: {
-    source: 'terrainSource',
-    exaggeration: 1
-  },
+//   terrain: {
+//     source: 'terrainSource',
+//     exaggeration: 1
+//   },
   sky: {
     
      "sky-color": "#199EF3",

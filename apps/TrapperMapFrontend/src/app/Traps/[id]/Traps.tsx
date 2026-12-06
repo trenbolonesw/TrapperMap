@@ -10,16 +10,16 @@ export default function TrapScreen(){
 
     const [traps,setTrap] = useState<TrapMarkerPropsType[]>([])
 
-   const TRAPS_API = process.env.EXPO_PUBLIC_TRAPS_API
+   const TRAP_API = process.env.EXPO_PUBLIC_TRAP_API
 
-  console.log({TRAPS_API})
+  console.log({TRAP_API})
  useEffect(() => {
    async function getTraps(){
 
      try{
 
      
-      const resp = await fetch(`${TRAPS_API}${id}`)
+      const resp = await fetch(`${TRAP_API}${id}`)
      
       const res = await resp.json()
 

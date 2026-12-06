@@ -16,9 +16,9 @@ export class TrapMarkerSchema extends baseSchema{
      @Property({type:'boolean'})
      offTrapLine!:boolean;
 
-    @Property({type:'number'})
+    @Property({type:'decimal',precision: 10, scale: 2})
     latitude!:number;
-    @Property({type:'number'})
+    @Property({type:'decimal',precision: 10, scale: 2})
     longitude!:number;
     @ManyToOne(() => TrapLineSchema)
     TrapLine!:TrapLineSchema
