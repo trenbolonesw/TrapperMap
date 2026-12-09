@@ -13,32 +13,81 @@ export const parkLayer: FillLayerSpecification = {
   }
 };
 
+const API_KEY = process.env.EXPO_PUBLIC_ARGIS_API_KEY
+
+//           tiles: [
+//     'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+//   ],
 
 export const MAP_STYLE: StyleSpecification = {
   version: 8,
+  projection:{type:'globe'},
   sources: {
-    osm: {
-      type: 'raster',
-      tiles: ['https://a.tile.openstreetmap.org/{z}/{x}/{y}.png'],
-      tileSize: 256,
-      attribution: '&copy; OpenStreetMap Contributors',
-      maxzoom: 19
+ 
+    satelliteSource:{
+       'type': 'raster',
+            tiles: [
+                
+    `https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${API_KEY}`
+  ],
+            'tileSize': 512,
+            maxzoom:21,
+            minzoom:0
+        
     },
-    // terrainSource: {
-    //   type: 'raster-dem',
-    //   url: 'https://demotiles.maplibre.org/terrain-tiles/tiles.json',
-    //   tileSize: 256
-    // },
-     hillshadeSource: {
-                type: 'raster-dem',
-                url: 'https://tiles.mapterhorn.com/tilejson.json'
-            }
+    terrainSource: {
+        maxzoom:12,
+                    type: 'raster-dem',
+                    url: 'https://tiles.mapterhorn.com/tilejson.json',
+                  
+                },
+                hillshadeSource: {
+                    maxzoom:12,
+                    type: 'raster-dem',
+                    url: 'https://tiles.mapterhorn.com/tilejson.json',
+                    
+                },
+                'urban-areas':{
+                    type:'geojson',
+                    'data':
+            'https://d2ad6b4ur7yvpq.cloudfront.net/naturalearth-3.3.0/ne_50m_urban_areas.geojson'
+
+                }
+
   },
+   terrain: {
+    source: 'terrainSource',
+    exaggeration: 1,
+  },
+
+ 
+  
+  sky: {
+    
+ 'atmosphere-blend': [
+                    'interpolate',
+                    ['linear'],
+                    ['zoom'],
+                    0, 1,
+                    2, 0
+                    
+                ],
+  },
+ 
+
   layers: [
     {
-      id: 'osm',
-      type: 'raster',
-      source: 'osm'
+
+        
+      id: 'satellite',
+                type: 'raster',
+                source: 'satelliteSource',
+                layout: { visibility: 'visible' },
+                paint: { 'raster-opacity': 1 },
+              
+                minzoom:0
+                
+                
     },
 
     {
@@ -46,36 +95,26 @@ export const MAP_STYLE: StyleSpecification = {
                 type: 'hillshade',
                 source: 'hillshadeSource',
                 layout: {visibility: 'visible'},
-                paint: {'hillshade-shadow-color': '#473B24'}
+                paint: {'hillshade-shadow-color': '#473B24'},
+             
+                
+            },
+            {
+             id:'urban-areas-fill',
+             type:'fill',
+             source: 'urban-areas',
+            layout: {},
+             paint: {
+                'fill-color': 'rgb(99, 98, 151)',
+                'fill-opacity': 0.4
             },
 
             
+            }
+
+            
   ],
-//   terrain: {
-//     source: 'terrainSource',
-//     exaggeration: 1
-//   },
-  sky: {
-    
-     "sky-color": "#199EF3",
-    "sky-horizon-blend": 0.5,
-    "horizon-color": "#ffffff",
-    "horizon-fog-blend": 0.5,
-    "fog-color": "#0000ff",
-    "fog-ground-blend": 0.5,
-    "atmosphere-blend": [
-        "interpolate",
-        ["linear"],
-        ["zoom"],
-        0,
-        1,
-        10,
-        1,
-        12,
-        0
-    ]
-  },
-  "zoom":10,
+ 
   
 };
 
